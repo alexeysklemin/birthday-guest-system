@@ -9,7 +9,8 @@ class GuestServiceImpl final : public chat::RegService::Service
 {
 public:
     // Конструктор
-    GuestServiceImpl() {}
+     GuestServiceImpl();
+    virtual ~GuestServiceImpl();
 
     // Метод строго по контракту: rpc GetData (DataRequest) returns (DataResponse)
     grpc::Status GetData(grpc::ServerContext* context,
@@ -17,5 +18,6 @@ public:
                          chat::DataResponse* response) override;
 
 private:
+	google::protobuf::Arena* arena_; 
     chat::GuestList* list_;   // данные пришли извне, сервер ими не владеет
 };

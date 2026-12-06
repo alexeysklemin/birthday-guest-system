@@ -9,6 +9,11 @@ service RegService {
   rpc GetData (DataRequest) returns (DataResponse);   // Unary
 }
 
+service ChatService {
+  
+  rpc Subscribe (Empty) returns (stream ChatMessage); // Server Streaming
+}
+
 // --- данные к нему ---
 message DataRequest 
 {
@@ -17,8 +22,17 @@ message DataRequest
 
 message DataResponse 
 {
-  string value = 1;
-  bool   found = 2;
+  Guest value = 1;
+  bool  found = 2;
+  int32 assigned_id = 3;
+}
+
+message Empty {};
+
+message ChatMessage
+{
+	Guest value = 1;
+	string text = 2;
 }
 
 enum GuestStatus
